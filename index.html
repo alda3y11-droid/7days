@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحدّي الـ 7 أيام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3ef,#0f1a16);--card:light-dark(#fdfbf6,#16231e);--ink:light-dark(#1f3d33,#e6efe9);
+--muted:light-dark(#5d7268,#9fb3a9);--green:light-dark(#1f5745,#3f9a7a);--soft:light-dark(#e4eee8,#22352d);
+--line:light-dark(#d5e2db,#2c4239);--gold:light-dark(#b8963e,#d4b25e);--goldsoft:light-dark(#fbf3e2,#2b2617);
+--red:light-dark(#c0334d,#f07a8e);--redsoft:light-dark(#fdecef,#3a1e24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 700px at 90% 0%,var(--soft),transparent 60%),radial-gradient(900px 600px at 0% 100%,var(--goldsoft),transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{padding:clamp(16px,4vw,40px) max(3vw,10px)}
+.card{position:relative;max-width:700px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px -24px rgba(31,87,69,.35);padding:28px clamp(14px,4vw,28px) 0;overflow:hidden}
+.arch{position:absolute;top:0;width:120px;height:110px;color:var(--line);pointer-events:none}
+.arch.r{right:0}.arch.l{left:0;transform:scaleX(-1)}
+header{text-align:center;position:relative}
+.brand{display:inline-flex;align-items:center;gap:8px;font-size:30px;font-weight:800;color:var(--green);line-height:1.1}
+.brand svg{width:20px;height:24px}
+.sub{font-size:14px;font-weight:700;margin-top:2px}
+.title{display:inline-block;position:relative;margin:18px auto 12px;padding:8px 38px;border:1px solid var(--green);border-radius:14px;background:var(--card);box-shadow:0 8px 20px -10px rgba(31,87,69,.4)}
+.title h1{margin:0;font-size:clamp(30px,6vw,40px);font-weight:800;color:var(--green);line-height:1.15}
+.title::before,.title::after{content:"";position:absolute;top:-4px;bottom:-4px;width:12px;border:3px solid var(--gold);border-radius:6px}
+.title::before{right:-8px;border-left:0}.title::after{left:-8px;border-right:0}
+.init{font-size:clamp(20px,4vw,24px);font-weight:800;color:var(--gold);margin:4px 0 12px}
+.quote{display:inline-block;padding:8px 20px;border:1px solid var(--line);border-radius:14px;font-weight:700;font-size:15px;background:var(--card);box-shadow:0 4px 12px -8px rgba(0,0,0,.2)}
+.prog{margin:22px 0;border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--card)}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
+.total{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--muted)}
+.total b{font-size:24px;color:var(--ink);line-height:1}
+.pct{font-size:13px;font-weight:800;color:var(--gold);background:var(--goldsoft);border:1px solid var(--gold);border-radius:99px;padding:1px 9px}
+.msg{font-size:14px;font-weight:700;color:var(--muted);flex:1 1 200px;text-align:center}
+.reset{font:inherit;font-size:14px;font-weight:700;color:var(--red);background:var(--redsoft);border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.reset:focus-visible,.dot:focus-visible,.dlg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{height:10px;border-radius:99px;background:var(--soft);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(270deg,var(--green),var(--gold));transition:width .5s ease}
+.grid{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{background:var(--soft);font-weight:800;font-size:15px;padding:12px 4px;color:var(--ink)}
+th:first-child{width:20%}
+td{border-top:1px solid var(--line);text-align:center;padding:10px 2px}
+th+th,td+td{border-right:1px solid var(--line)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 35%,transparent)}
+.day{font-weight:800;font-size:16px}
+.cnt{display:inline-block;margin-top:2px;font-size:11px;font-weight:800;background:var(--soft);border-radius:99px;padding:0 8px;direction:ltr}
+.cnt.full{background:var(--green);color:#fff}
+.dot{width:48px;height:48px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--green) 45%,transparent);background:transparent;cursor:pointer;display:inline-grid;place-items:center;padding:0;position:relative;transition:transform .15s}
+.dot::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--green) 35%,transparent)}
+.dot::after{content:"";width:14px;height:14px;border-radius:50%;background:color-mix(in srgb,var(--green) 20%,transparent)}
+.dot:hover{transform:scale(1.06)}
+.dot[aria-pressed=true]{background:var(--green);border:0;box-shadow:0 6px 14px -6px var(--green)}
+.dot[aria-pressed=true]::before{display:none}
+.dot[aria-pressed=true]::after{width:16px;height:9px;border-radius:0;background:none;border:3px solid #fff;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+.note{margin:22px auto 10px;max-width:550px;text-align:center;font-weight:800;font-size:15px;background:var(--goldsoft);border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:14px;padding:10px 14px}
+footer{position:relative;text-align:center;font-size:13px;font-weight:700;color:var(--muted);padding:6px 0 26px}
+footer::before{content:"";position:absolute;inset:0 6% 0 6%;border:1px solid var(--line);border-bottom:0;border-radius:90px 90px 0 0;pointer-events:none}
+.dlg{position:fixed;inset:0;background:rgba(10,25,20,.45);display:none;place-items:center;padding:16px;z-index:5}
+.dlg.on{display:grid}
+.dlg div{background:var(--card);border-radius:18px;padding:22px;max-width:340px;text-align:center;border:1px solid var(--line)}
+.dlg p{margin:0 0 16px;font-weight:700}
+.dlg button{font:inherit;font-weight:800;border-radius:10px;padding:9px 18px;min-height:44px;cursor:pointer;margin:0 4px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.dlg .yes{background:var(--red);color:#fff;border-color:var(--red)}
+@media(max-width:600px){
+ th{font-size:12px;padding:10px 1px}th:first-child{width:19%}
+ .day{font-size:13px}.dot{width:36px;height:36px}.dot::before{inset:4px}.dot::after{width:10px;height:10px}
+ .dot[aria-pressed=true]::after{width:12px;height:7px}
+ .brand{font-size:26px}.title{padding:6px 24px}
+}
+@media(max-width:380px){.dot{width:30px;height:30px}th{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.bar i,.dot{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="card">
+<svg class="arch r" viewBox="0 0 120 110" fill="none" stroke="currentColor"><path d="M120 2H40Q20 2 20 30v80" stroke-dasharray="3 4"/><path d="M120 14H52q-20 0-20 26v70"/><circle cx="12" cy="14" r="3" fill="currentColor"/></svg>
+<svg class="arch l" viewBox="0 0 120 110" fill="none" stroke="currentColor"><path d="M120 2H40Q20 2 20 30v80" stroke-dasharray="3 4"/><path d="M120 14H52q-20 0-20 26v70"/><circle cx="12" cy="14" r="3" fill="currentColor"/></svg>
+<header>
+ <div class="brand">أنا إيجابي <svg viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="4" r="2.5" fill="#b8963e" stroke="none"/><path d="M10 9v13M10 13l-6 4M10 13l6 4"/></svg></div>
+ <div class="sub">برنامج أنا إيجابي</div>
+ <div class="title"><h1>تحدّي الـ 7 أيام</h1></div>
+ <div class="init">مبادرة حَيَّ عَلَى الْفَلَاح</div>
+ <div class="quote">«صلاتك.. سكينة لقلبك وفلاحٌ ليومك»</div>
+</header>
+<section class="prog" aria-label="التقدّم">
+ <div class="row">
+  <div class="total">إجمالي الإنجاز: <b id="done">0</b> / 42 علامة <span class="pct" id="pct">0%</span></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <button class="reset" id="reset" type="button">⟲ إعادة تعيين</button>
+ </div>
+ <div class="bar"><i id="bar"></i></div>
+</section>
+<div class="grid"><table>
+ <thead><tr><th>اليوم</th><th>الفجر</th><th>الظهر</th><th>العصر</th><th>المغرب</th><th>العشاء</th><th>أذكار الصلاة</th></tr></thead>
+ <tbody id="body"></tbody>
+</table></div>
+<div class="note">كل علامة (✓) تضعينها هي خطوة نحو السكينة والفلاح</div>
+<footer>مبادرة حَيَّ عَلَى الْفَلَاح - برنامج أنا إيجابي</footer>
+</main></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dq"><div>
+ <p id="dq">هل تريدين مسح جميع العلامات والبدء من جديد؟</p>
+ <button class="yes" id="yes" type="button">نعم، امسحي</button><button id="no" type="button">إلغاء</button>
+</div></div>
+<script>
+{
+const DAYS=['اليوم الأول','اليوم الثاني','اليوم الثالث','اليوم الرابع','اليوم الخامس','اليوم السادس','اليوم السابع'];
+const COLS=['الفجر','الظهر','العصر','المغرب','العشاء','أذكار الصلاة'];
+const KEY='hayya-7days-v1';
+let st=[];
+try{st=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){st=[]}
+if(!Array.isArray(st)||st.length!==7)st=DAYS.map(()=>COLS.map(()=>false));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const body=document.getElementById('body');
+body.innerHTML=DAYS.map((d,i)=>`<tr><td><div class="day">${d}</div><span class="cnt" id="c${i}"></span></td>${COLS.map((c,j)=>`<td><button class="dot" type="button" data-d="${i}" data-p="${j}" aria-label="${d} - ${c}"></button></td>`).join('')}</tr>`).join('');
+const msgFor=p=>p===0?'ابدئي بوضع أول علامة (✓) اليوم 🌱':p<25?'خطوة مباركة نحو السكينة.. استمري ✨':p<50?'أحسنتِ! ثباتك يزهر يومًا بعد يوم 🌿':p<75?'تجاوزتِ نصف الطريق.. قلبك أقرب إلى الفلاح 🌙':p<100?'اقتربتِ من الختام.. واصلي بإشراق ⭐':'مبارك! أتممتِ التحدّي.. حيَّ على الفلاح 🎉';
+const render=()=>{
+ let n=0;
+ st.forEach((r,i)=>{const k=r.filter(Boolean).length;n+=k;const c=document.getElementById('c'+i);c.textContent=k+' / 6';c.classList.toggle('full',k===6)});
+ body.querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.d][b.dataset.p]?'true':'false'));
+ const p=Math.round(n/42*100);
+ document.getElementById('done').textContent=n;
+ document.getElementById('pct').textContent=p+'%';
+ document.getElementById('bar').style.width=(n?Math.max(p,2):0)+'%';
+ document.getElementById('msg').textContent=msgFor(p);
+};
+body.addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;const d=+b.dataset.d,p=+b.dataset.p;st[d][p]=!st[d][p];save();render()});
+const dlg=document.getElementById('dlg');
+document.getElementById('reset').addEventListener('click',()=>{dlg.classList.add('on');document.getElementById('no').focus()});
+document.getElementById('no').addEventListener('click',()=>dlg.classList.remove('on'));
+document.getElementById('yes').addEventListener('click',()=>{st=DAYS.map(()=>COLS.map(()=>false));save();render();dlg.classList.remove('on')});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
+render();
+}
+</script>
+</body>
+</html>
